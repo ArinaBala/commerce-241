@@ -8,6 +8,7 @@ import Home from "../../pages/home/Home";
 import About from "../../pages/about/About";
 import Contact from "../../pages/contact/Contact";
 import Layout from "../../widgets/layout/Layout";
+import Section from "../../pages/section/Section";
 
 // import './App.css'
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
           <Route index          element={<Home />} />
           <Route path="about"   element={<About />} />
           <Route path="contact" element={<Contact />} />
+            <Route path="section/:slug" element={<Section />} />
         </Route>
       </Routes>
     </BrowserRouter>
