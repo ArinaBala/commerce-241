@@ -2,16 +2,132 @@ import type ISection from "../model/ISection";
 
 
 export default class SectionApi{
+    static #cache:Record<string,ISection> = {};
 
     static getBySlug(slug:string): Promise<ISection>{
         return new Promise((resolve, reject) => {
-            let section = SectionApi.sections.find(s => s.slug === slug);
-            
-            setTimeout(() => section ? resolve(section) : reject("slug not found: + slug"), 600);
+            if(SectionApi.#cache[slug]){
+                resolve(SectionApi.#cache[slug]);
+            }
+            else{
+              let section = SectionApi.sections.find(s => s.slug === slug);
+              setTimeout(
+                section
+                ? () => {SectionApi.#cache[slug] = section; resolve(section); }
+                : () => reject("slug not found:" + slug),
+                  600);}
         });
     }
 
     static readonly sections: ISection[] = [
+        {
+        id: "s-2",
+        slug: "laptops",
+        title: "Laptops",
+        description: "The best for computing",
+        products: [
+            {
+                id: "laptop-1",
+                imageUrl: "laptop-1.webp",
+                title: "HP 14\" Laptop, Intel N150,256GB Storage(128GB+128GB SSD),1TB Cloud Storage",
+                description: "",
+                rating: 4.5,
+                ratingCnt: 3900,
+                salesCnt: 40000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "laptop-1-1",
+                        titleAddon: "256GB Storage",
+                        price: 39500,
+                        stock: 10,
+                    },
+                    {
+                        id: "laptop-1-2",
+                        titleAddon: "384GB Storage",
+                        price: 41500,
+                        stock: 10,
+                    },
+                ]
+            },
+            {
+                id: "laptop-2",
+                imageUrl: "laptop-2.webp",
+                title: "ASUS ROG Strix G16 (2025) ",
+                description: "Gaming Laptop, 16” FHD+ 16:10 165Hz/3ms, NVIDIA® GeForce RTX™ 5060, Intel® Core™ i7 Processor 14650HX, 16GB DDR5, 1TB Gen 4 SSD, Wi-Fi 7, Windows 11 Home, G615JMR-AS74",
+                rating: 4.5,
+                ratingCnt: 3900,
+                salesCnt: 40000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "laptop-2-1",
+                        titleAddon: "256GB Storage",
+                        price: 41500,
+                        stock: 10,
+                    },
+                    {
+                        id: "laptop-2-2",
+                        titleAddon: "384GB Storage",
+                        price: 41500,
+                        stock: 10,
+                    },
+                ]
+            },
+            {
+                id: "laptop-3",
+                imageUrl: "laptop-3.webp",
+                title: "Lenovo 15.6\" Laptop, Intel N150 Processor, 128GB SSD+1TB Cloud Storage, FHD",
+                description: "",
+                rating: 4.5,
+                ratingCnt: 3900,
+                salesCnt: 40000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "laptop-3-1",
+                        titleAddon: "256GB Storage",
+                        color: null,
+                        price: 41500,
+                        stock: 10,
+                    },
+                    {
+                        id: "laptop-3-2",
+                        titleAddon: "384GB Storage",
+                        color: null,
+                        price: 41500,
+                        stock: 10,
+                    },
+                ]
+            },
+            {
+                id: "laptop-4",
+                imageUrl: "laptop-4.webp",
+                title: "HP OmniBook 16\" 2K Touchscreen Laptop 2027",
+                description: "Latest AMD Ryzen 5, 16GB RAM, 512GB SSD, AI Ready, Copilot Key, Sleek & Light, Wi-Fi 6 & Bluetooth 5.4, FHD Camera, Windows 11",
+                rating: 4.5,
+                ratingCnt: 3900,
+                salesCnt: 40000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "laptop-4-1",
+                        titleAddon: "256GB Storage",
+                        color: "",
+                        price: 41500,
+                        stock: 10,
+                    },
+                    {
+                        id: "laptop-4-2",
+                        titleAddon: "384GB Storage",
+                        color: "",
+                        price: 41500,
+                        stock: 10,
+                    },
+                ]
+            },
+        ]
+    },
         {
             id: "s-1",
             slug: "kitchen",

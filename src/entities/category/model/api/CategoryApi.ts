@@ -1,12 +1,21 @@
 import type ICategory from "../ICategory";
 
 export default class CategoryApi {
+    static #cache: ICategory[] | null;
 
     static getAll(): Promise<ICategory[]>{
       return new Promise<ICategory[]>((resolve, reject) => {
-        setTimeout(() => {resolve(categories)}, 600);
-      });
-    }
+        if(CategoryApi.#cache != null){
+            resolve(CategoryApi.#cache);
+        }
+        else {
+        setTimeout(() => {
+            CategoryApi.#cache = categories;
+            resolve(categories)
+        }, 600);
+     }
+  });
+ }
 }
 
 const categories: ICategory[] = [
@@ -16,13 +25,13 @@ const categories: ICategory[] = [
         items: [
             {
                 id: "1-1",
-                imageUrl: "/mock/1-1.jpg",
+                imageUrl: "/mock/1-2.jpg",
                 subtitle: "Desktops",
                 href: "desktops"
             },
             {
                 id: "1-2",
-                imageUrl: "/mock/1-2.jpg",
+                imageUrl: "/mock/1-1.jpg",
                 subtitle: "Laptops",
                 href: "laptops"
             },

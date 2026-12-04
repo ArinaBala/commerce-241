@@ -9,13 +9,16 @@ export default function ProductCard({product}:{product:IProduct}) {
         <div className="product-card-img">
             <img src={`/mock/${product.imageUrl}`} />
         </div>
-        {product.versions.length > 1 && <div className="product-card-versions">
+        {product.versions.length > 1 && 
+       (!product.versions[0].color
+       ? <span> {product.versions.length} options </span>
+       : <div className="product-card-versions">
             {product.versions.map(v => <div 
                 key={v.id} 
                 className="color-version" 
-                style={{backgroundColor: v.color}}
+                style={{backgroundColor: v.color || 'transparent'}}
             ></div>)}
-        </div>}
+        </div>)}
         <h3>{product.title}</h3>
         <p>{product.description}</p>
         
