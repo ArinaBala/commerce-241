@@ -1,7 +1,10 @@
 import { Link, Outlet } from "react-router-dom";
 import "./ui/Layout.css";
+import AppContext from "../../features/context/model/lib/AppContext";
+import { useContext } from "react";
 
 export default function Layout() {
+  const {isBusy} = useContext(AppContext);
   return (
     <>
       <header className="amazon-header">
@@ -46,6 +49,7 @@ export default function Layout() {
           <Link to="/" className="subnav-link">Home</Link>
           <Link to="/about" className="subnav-link">About</Link>
           <Link to="/contact" className="subnav-link">Contact</Link>
+           <Link to="/auth" className="subnav-link">Auth</Link>
           <span className="subnav-promo">Cyber Monday Deals</span>
         </div>
       </header>
@@ -80,6 +84,9 @@ export default function Layout() {
           </div>
         </div>
       </footer>
+       {isBusy && <div className="busy-wrapper">
+    <div className="busy-content">Loading</div>
+    </div>}
     </>
   );
 }
