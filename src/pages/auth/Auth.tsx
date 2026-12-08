@@ -4,6 +4,8 @@ import UserApi from "../../entities/user/api/UserApi";
 import { useNavigate } from "react-router-dom";
 import AppContext from "../../features/context/model/lib/AppContext";
 import { ButtonTypes, SiteButton } from "../../features/site_button/SiteButton";
+import UserService from "../../entities/user/lib/UserService";
+
 
 function validateLogin(value: string): string {
     if (!value.trim()) return "Введіть логін";
@@ -38,6 +40,7 @@ export default function Auth() {
 
     const [login, setLogin] = useState("");
     const [password, setPassword] = useState("");
+    const [isRemember, setRemember] = useState(false);
 
     const [loginTouched, setLoginTouched] = useState(false);
     const [passwordTouched, setPasswordTouched] = useState(false);
@@ -47,11 +50,14 @@ export default function Auth() {
 
     const isFormValid = !loginError && !passwordError;
 
-    const onAuthClick = () => {
+   const onAuthClick = () => {
         setBusy(true);
         UserApi.authenticate(login, password)
         .then((u) => {
             if(u) {
+                if (isRemember) {
+                    UserService.saveLocal(u);
+                }
                 setUser(u);
             }
             else {
@@ -98,6 +104,16 @@ export default function Auth() {
                     {passwordError || "Пароль відповідає вимогам"}
                 </span>
             )}
+        </div>
+
+        <div className="auth-remember">
+            <input
+                type="checkbox"
+                checked={isRemember}
+                id="remember"
+                onChange={e => setRemember(e.target.checked)}
+            />
+            <label htmlFor="remember">Запам'ятати мене</label>
         </div>
 
         <SiteButton 

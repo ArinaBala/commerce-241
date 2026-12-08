@@ -1,18 +1,28 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { Link } from "react-router-dom";
 import type ICategory from "../../entities/category/model/ICategory";
 import CategoryApi from "../../entities/category/model/api/CategoryApi";
 import "./ui/Home.css";
+import AppContext from "../../features/context/model/lib/AppContext";
 
 export default function Home(){
+   const {setBusy} = useContext(AppContext);
     const [categories, setCategories] = useState<ICategory[]>([]);
     
     useEffect(() => {
-        CategoryApi.getAll().then(setCategories);
+        setBusy(true);
+        CategoryApi.getAll()
+        .then(setCategories)
+        .finally(() => setBusy(false));
+        
+        
     }, []);
 
     return <>
-     <h1>Вітаємо у крамниці</h1>
+     <h1>
+        <span className="material-symbols-outlined">home</span>
+        Вітаємо у крамниці! 
+     </h1>
      <div className="category-container">
      {categories.map((ctg) => <div key={ctg.id} className="category-block">
         <div className="category-header">
@@ -30,4 +40,8 @@ export default function Home(){
      </div>)}
      </div>
     </>;
+}
+
+function then(setCategories: Dispatch<SetStateAction<ICategory[]>>) {
+    throw new Error("Function not implemented.");
 }

@@ -4,7 +4,7 @@ import AppContext from "../../features/context/model/lib/AppContext";
 import { useContext } from "react";
 
 export default function Layout() {
-  const {isBusy} = useContext(AppContext);
+  const {isBusy, user} = useContext(AppContext);
   return (
     <>
       <header className="amazon-header">
@@ -29,18 +29,42 @@ export default function Layout() {
           </div>
 
           <nav className="header-nav">
-            <Link className="nav-item" to="/">
-              <span className="nav-small">Main page</span>
-              <span className="nav-bold">Home</span>
+            <Link className="nav-link" to="/" title="Домашня сторінка">
+              <span className="nav-bold">
+                <span className="material-symbols-outlined">home</span>
+                Home
+              </span>
             </Link>
-            <Link className="nav-item" to="/about">
-              <span className="nav-small">Info</span>
-              <span className="nav-bold">About</span>
+
+            <Link className="nav-link" to="/about" title="Про нас">
+              <span className="nav-bold">
+                <span className="material-symbols-outlined">info</span>
+                About
+              </span>
             </Link>
-            <Link className="nav-item" to="/contact">
-              <span className="nav-small">Support</span>
-              <span className="nav-bold">Contact</span>
+
+            <Link className="nav-link" to="/contact" title="Контакти">
+              <span className="nav-bold">
+                <span className="material-symbols-outlined">support_agent</span>
+                Contact
+              </span>
             </Link>
+
+            {user ? (
+              <Link className="nav-link" to="/profile" title="Мій кабінет">
+                <span className="nav-bold">
+                  <img src={user.imageUrl} alt="User" className="nav-user-avatar" />
+                  {user.name}
+                </span>
+              </Link>
+            ) : (
+              <Link className="nav-link" to="/auth" title="Вхід до сайту">
+                <span className="nav-bold">
+                  <span className="material-symbols-outlined">account_circle</span>
+                  Sign In
+                </span>
+              </Link>
+            )}
           </nav>
         </div>
 
@@ -49,8 +73,7 @@ export default function Layout() {
           <Link to="/" className="subnav-link">Home</Link>
           <Link to="/about" className="subnav-link">About</Link>
           <Link to="/contact" className="subnav-link">Contact</Link>
-           <Link to="/auth" className="subnav-link">Auth</Link>
-          <span className="subnav-promo">Cyber Monday Deals</span>
+          <Link to="/auth" className="subnav-link">Auth</Link>
         </div>
       </header>
 
@@ -58,7 +81,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-     <footer>
+      <footer>
         <div
           className="footer-top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -84,9 +107,10 @@ export default function Layout() {
           </div>
         </div>
       </footer>
-       {isBusy && <div className="busy-wrapper">
-    <div className="busy-content">Loading</div>
-    </div>}
+
+      {isBusy && <div className="busy-wrapper">
+        <div className="busy-content">Loading</div>
+      </div>}
     </>
   );
 }
