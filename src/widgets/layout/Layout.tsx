@@ -1,16 +1,51 @@
 import { Link, Outlet } from "react-router-dom";
 import "./ui/Layout.css";
 import AppContext from "../../features/context/model/lib/AppContext";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
+import type IToast from "../../features/toast/model/IToast";
 
-export default function Layout() {
+export default function Layout(
+  {toastQueue, setToastQueue}: 
+  {toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>>}
+) {
+
   const {isBusy, user} = useContext(AppContext);
-  return (
-    <>
+  const [shownToast, setShownToast] = useState<IToast | undefined>();
+
+  useEffect(() => {
+    //console.log(toastQueue, shownToast);
+
+    if(toastQueue.length > 0){
+      if(!shownToast) {
+        let toast = toastQueue[0];
+        setShownToast(toast);
+        const timer = setTimeout(
+          () => {
+            setToastQueue((prev) => prev.filter(t => t.id != toast.id));
+            setShownToast(undefined);
+          },
+          (toast.interval ?? 3) * 1000
+        );
+        return () => clearTimeout(timer);
+      }
+    }
+
+  }, [toastQueue, shownToast]);
+
+  const onToastClick = () => {
+    if (!shownToast) return;
+    if (shownToast.onClick) {
+      shownToast.onClick();
+    }
+    setToastQueue((prev) => prev.filter(t => t.id != shownToast.id));
+    setShownToast(undefined);
+  };
+
+  return <>
       <header className="amazon-header">
         <div className="header-top">
           <Link to="/" className="logo">
-            <span className="logo-text">Commerce-241</span>
+            <span className="logo-text">Amazon</span>
             <span className="logo-smile"></span>
           </Link>
 
@@ -103,14 +138,24 @@ export default function Layout() {
           </div>
 
           <div className="footer-copy">
-            Розробка комерційних додатків, &copy; ITSTEP, KNP-241, 2026
+            Розробка комерційних додатків, 
+            &copy; ITSTEP, KNP-241, 2026
+            --{toastQueue.length}-- ~~{shownToast?.message}~~
           </div>
         </div>
       </footer>
 
       {isBusy && <div className="busy-wrapper">
-        <div className="busy-content">Loading</div>
+        <div className="busy-content">Loading...</div>
       </div>}
+
+       {shownToast && <div className="toaster-container">
+        <div 
+          onClick={onToastClick}
+          className={"toast-view toast-view-" + (shownToast.isUrgent ? "urgent" : "normal")}
+        >
+          {shownToast.message}
+        </div>
+    </div>}
     </>
-  );
 }

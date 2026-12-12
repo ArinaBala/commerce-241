@@ -30,6 +30,7 @@ function validatePassword(value: string): string {
 export default function Auth() {
     // вилучаємо дані з провайдера контексту (див. App.tsx)
     const {user, setUser, setBusy} = useContext(AppContext);
+    
     const navigate = useNavigate();
 
     useEffect(() => {

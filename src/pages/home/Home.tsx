@@ -1,13 +1,15 @@
-import { useContext, useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom"; 
 import type ICategory from "../../entities/category/model/ICategory";
 import CategoryApi from "../../entities/category/model/api/CategoryApi";
 import "./ui/Home.css";
 import AppContext from "../../features/context/model/lib/AppContext";
 
 export default function Home(){
-   const {setBusy} = useContext(AppContext);
-    const [categories, setCategories] = useState<ICategory[]>([]);
+    
+   const {setBusy, addToast} = useContext(AppContext); 
+   const navigate = useNavigate(); 
+   const [categories, setCategories] = useState<ICategory[]>([]);
     
     useEffect(() => {
         setBusy(true);
@@ -18,8 +20,18 @@ export default function Home(){
         
     }, []);
 
+   
+    const showTestToast = () => {
+        addToast({
+            message: "Натисніть на повідомлення, щоб перейти в кабінет!",
+            interval: 10, 
+            onClick: () => navigate("/profile"), 
+        });
+    };
+
     return <>
-     <h1>
+   
+     <h1 onClick={showTestToast} style={{ cursor: "pointer" }}>
         <span className="material-symbols-outlined">home</span>
         Вітаємо у крамниці! 
      </h1>
@@ -40,8 +52,4 @@ export default function Home(){
      </div>)}
      </div>
     </>;
-}
-
-function then(setCategories: Dispatch<SetStateAction<ICategory[]>>) {
-    throw new Error("Function not implemented.");
 }
