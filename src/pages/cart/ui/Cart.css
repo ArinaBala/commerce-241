@@ -1,0 +1,218 @@
+.cart-page-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5vw;
+    margin-top: 12px;
+}
+
+.cart-content {
+    flex: 3;
+    background-color: #ffffff;
+    border: 1px solid #dfd1be;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cart-summary {
+    flex: 1;
+    background-color: #f2e9dc;
+    border: 1px solid #dfd1be;
+    border-radius: 10px;
+    padding: 20px 18px;
+    color: #261d18;
+    min-height: 36vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.cart-content-title {
+    background-color: #ede2d3;
+    border-bottom: 1px solid #dfd1be;
+    color: #5c4b40;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.75em 1em;
+}
+
+.cart-item-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.85em 1em;
+    border-bottom: 1px solid #f0e7da;
+    transition: background-color 0.15s ease;
+}
+
+.cart-item-row:last-child {
+    border-bottom: none;
+}
+
+.cart-item-row:hover {
+    background-color: #fdfaf5;
+}
+
+.cart-col-1 {
+    flex: 1;
+}
+
+.cart-col-2 {
+    flex: 3;
+    padding-right: 12px;
+}
+
+.cart-col-3 {
+    flex: 1;
+    color: #261d18;
+    font-weight: 500;
+}
+
+.cart-col-4 {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-col-5 {
+    flex: 1;
+    color: #261d18;
+    font-weight: 700;
+}
+
+.cart-col-6 {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cart-col-1 img {
+    width: 85%;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.cart-col-2 h3 {
+    color: #261d18;
+    font-size: 1.25vw;
+    font-weight: 600;
+    padding: 0;
+    margin: 0 0 0.4vw 0;
+}
+
+.cart-col-2 p {
+    color: #6e5d52;
+    font-size: 1.05vw;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #d1bfa7;
+    background-color: #f3ece2;
+    color: #261d18;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.cart-qty-btn:hover {
+    background-color: #e5d7c5;
+}
+
+.cart-remove-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: #8c5a32;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cart-remove-btn:hover {
+    background-color: #f3ece2;
+    color: #b83a2d;
+}
+
+.cart-page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #261d18;
+    margin-bottom: 16px;
+}
+
+.cart-empty-card {
+    max-width: 440px;
+    margin: 48px auto;
+    padding: 36px 28px;
+    background-color: #ffffff;
+    border: 1px solid #dfd1be;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(59, 42, 34, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cart-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #f3ece2;
+    border: 1px solid #dfd1be;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.cart-empty-icon .material-symbols-outlined {
+    font-size: 30px;
+    color: #8c5a32;
+}
+
+.cart-empty-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #261d18;
+    margin: 0 0 8px 0;
+}
+
+.cart-empty-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #6e5d52;
+    margin: 0 0 22px 0;
+}
+
+.cart-empty-btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #e8b374;
+    border: 1px solid #d49b57;
+    color: #261d18;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.cart-empty-btn:hover {
+    background-color: #dfa158;
+}

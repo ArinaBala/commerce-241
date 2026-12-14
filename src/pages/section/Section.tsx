@@ -79,17 +79,15 @@ export default function Section() {
                             {categories
                             .reduce((acc:ICategoryItem[], ctg) => [...acc, ...ctg.items], [])
                             .filter(item => item.href != slug)
-                            .map(item => (
-                                <Link
-                                    key={item.id}
-                                    className="other-section"
-                                    to={`/section/${item.href}`}
-                                    onClick={(e) => handleSectionClick(e, item.href)}
-                                >
-                                    <img src={item.imageUrl} />
-                                    <p>{item.subtitle}</p>
-                                </Link>
-                            ))}
+                            .map(item => <Link
+                                key={item.id}
+                                className="other-section"
+                                to={`/section/${item.href}`}
+                                onClick={(e) => handleSectionClick(e, item.href)}
+                            >
+                                <img src={item.imageUrl} />
+                                <p>{item.subtitle}</p>
+                            </Link>)}
                         </div>
                     </div>
 

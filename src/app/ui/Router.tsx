@@ -8,18 +8,19 @@ import Profile from "../../pages/profile/Profile";
 import Section from "../../pages/section/Section";
 import Layout from "../../widgets/layout/Layout";
 import type IToast from "../../features/toast/model/IToast";
+import Cart from "../../pages/cart/Cart";
 
 export default function Router(
-  {toastQueue, setToastQueue}:
-  {toastQueue:IToast[], setToastQueue:React.Dispatch<React.SetStateAction<IToast[]>>}
-){
-
+    {toastQueue, setToastQueue}:
+    {toastQueue:IToast[], setToastQueue:React.Dispatch<React.SetStateAction<IToast[]>>}
+) {
     return <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout toastQueue={toastQueue} setToastQueue={setToastQueue} />}>
+        <Route path="/" element={<Layout toastQueue={toastQueue}  setToastQueue={setToastQueue} />}>
           <Route index                element={<Home    />} />
           <Route path="about"         element={<About   />} />
           <Route path="auth"          element={<Auth    />} />
+          <Route path="cart"          element={<Cart    />} />
           <Route path="contact"       element={<Contact />} />
           <Route path="profile"       element={<Profile />} />
           <Route path="section/:slug" element={<Section />} />
@@ -29,5 +30,3 @@ export default function Router(
       </Routes>
     </BrowserRouter>;
 }
-
-

@@ -1,27 +1,103 @@
+import { useContext, useState } from "react";
 import type IProduct from "../../../entities/section/model/IProduct";
+import type IProductVersion from "../../../entities/section/model/IProductVersion";
 import './ProductCard.css';
+import { useNavigate } from "react-router-dom";
+import type ICart from "../../../entities/cart/model/ICart";
+import AppContext from "../../../features/context/model/lib/AppContext";
+import { ButtonTypes, SiteButton } from "../../../features/site_button/SiteButton";
 
-export default function ProductCard({product}:{product:IProduct}) {
+export default function ProductCard({product}: {product: IProduct}) {
+    const {activeCart, setActiveCart, addToast} = useContext(AppContext);
+    const navigate = useNavigate();
+
+    const [selectedVersion, setSelectedVersion] = useState<IProductVersion | undefined>(
+        product.versions.length === 1 ? product.versions[0] : undefined
+    );
+
+    const activeVersion = selectedVersion ?? product.versions[0];
+
+    const isInCart: boolean = !!activeCart.items.find(
+        i => i.productVersion.id == activeVersion.id
+    );
+
+    const renderPrice = () => {
+        if (selectedVersion) {
+            return `${selectedVersion.price} грн`;
+        }
+        if (product.versions.length === 1) {
+            return `${product.versions[0].price} грн`;
+        }
+        const prices = product.versions.map(v => v.price);
+        const minPrice = Math.min(...prices);
+        const maxPrice = Math.max(...prices);
+        return minPrice === maxPrice
+            ? `${minPrice} грн`
+            : `${minPrice} - ${maxPrice} грн`;
+    };
+
+    const toCartClick = () => {
+        if (isInCart) {
+            navigate('/cart');
+        }
+        else {
+            const newCart: ICart = {
+                ...activeCart, 
+                items: [
+                    ...activeCart.items, 
+                    {
+                        id: Math.random().toString(), 
+                        productVersion: {
+                            ...activeVersion,
+                            product
+                        },
+                        quantity: 1,
+                        price: activeVersion.price,
+                    }
+                ],
+            };
+            let cartPrice = 0;
+            for (let ci of newCart.items) {
+                cartPrice += ci.price * ci.quantity;
+            }
+            newCart.price = cartPrice;
+            setActiveCart(newCart);
+            addToast({
+                message: `Товар "${product.title}" додано до кошика`,
+                interval: 1.2,
+            });
+        }
+    };
+
+    const currentImage = selectedVersion?.imageUrl || product.imageUrl;
+
     return <div className="product-card">
         <div className="product-card-banner">
             {product.banner && <span>{product.banner}</span>}
         </div>
         <div className="product-card-img">
-            <img src={`/mock/${product.imageUrl}`} />
+            <img src={`/mock/${currentImage}`} alt={product.title} />
         </div>
-        {product.versions.length > 1 && 
-       (!product.versions[0].color
-       ? <span> {product.versions.length} options </span>
-       : <div className="product-card-versions">
-            {product.versions.map(v => <div 
-                key={v.id} 
-                className="color-version" 
-                style={{backgroundColor: v.color || 'transparent'}}
-            ></div>)}
-        </div>)}
+        <div className="product-card-versions">
+            <b><strong>{renderPrice()}</strong></b>
+
+            {product.versions.length > 1 && (
+                !product.versions[0].color
+                    ? <i>({product.versions.length} options)</i>
+                    : <div className="product-card-colors">
+                        {product.versions.map(v => <div 
+                            key={v.id} 
+                            className={"color-version" + (selectedVersion?.id === v.id ? " active" : "")} 
+                            style={{backgroundColor: v.color || 'transparent'}}
+                            title={v.titleAddon ? `${v.titleAddon} — ${v.price} грн` : `${v.price} грн`}
+                            onClick={() => setSelectedVersion(v)}
+                        ></div>)}
+                    </div>
+            )}
+        </div>
+
         <h3>{product.title}</h3>
-        <p>{product.description}</p>
-        
+        {product.description && <p>{product.description}</p>}
 
         <div className="product-card-rating">
             <span>{product.rating.toFixed(1)}</span>
@@ -50,6 +126,12 @@ export default function ProductCard({product}:{product:IProduct}) {
                 ({product.ratingCnt >= 1000 ? `${(product.ratingCnt / 1000).toFixed(1)}K` : product.ratingCnt})
             </span>
         </div>
-        
+
+        {isInCart 
+            ? <SiteButton title="До кошику" action={toCartClick} className="product-card-button" buttonType={ButtonTypes.secondary} />
+            : selectedVersion 
+                ? <SiteButton title="Придбати" action={toCartClick} className="product-card-button" />
+                : <SiteButton title="До опцій" className="product-card-button" buttonType={ButtonTypes.danger} />
+        }
     </div>
 }
