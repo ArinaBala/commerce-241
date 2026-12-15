@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import type ICart from "../../../entities/cart/model/ICart";
 import AppContext from "../../../features/context/model/lib/AppContext";
 import { ButtonTypes, SiteButton } from "../../../features/site_button/SiteButton";
+import CartService from "../../../entities/cart/lib/CartService";
 
 export default function ProductCard({product}: {product: IProduct}) {
     const {activeCart, setActiveCart, addToast} = useContext(AppContext);
@@ -56,11 +57,7 @@ export default function ProductCard({product}: {product: IProduct}) {
                     }
                 ],
             };
-            let cartPrice = 0;
-            for (let ci of newCart.items) {
-                cartPrice += ci.price * ci.quantity;
-            }
-            newCart.price = cartPrice;
+          CartService.calcPrices(newCart);
             setActiveCart(newCart);
             addToast({
                 message: `Товар "${product.title}" додано до кошика`,

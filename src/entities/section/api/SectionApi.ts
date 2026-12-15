@@ -153,7 +153,7 @@ const sections: ISection[] = [
                 ratingCnt: 3900,
                 salesCnt: 4000,
                 banner: "Best Seller",
-                versions: [{ id: "kitchen-1-1", imageUrl: "kitchen-1.webp", price: 750, stock: 10 }]
+                versions: [{ id: "kitchen-1-1", imageUrl: "kitchen-1.webp", price: 1000, stock: 10 }]
             },
             {
                 id: "kitchen-2",
@@ -217,24 +217,3 @@ const sections: ISection[] = [
     }
 ];
 
-// //     import type ISection from "../model/ISection";
-
-
-// // export default class SectionApi{
-
-// //     static getBySlug(slug:string): Promise<ISection>{
-// //         return new Promise((resolve, reject) => {
-// //             let section = SpeechRecognitionResult.find(s => s.slug == slug);
-            
-// //             setTimeout(() => section ? resolve(section) : reject("slug not found: + slug"), 600);
-// //         });
-// //     }
-
-// //     const sections: ISection[] = [
-// //         {
-// //             id: "s-1",
-// //             slug: "kitchen",
-// //             title: "Kitchen",
-// //             description: "The best for cooking",
-// //             products: []
-// //         }

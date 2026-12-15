@@ -44,9 +44,11 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    min-height: 76px;
     padding: 0.85em 1em;
     border-bottom: 1px solid #f0e7da;
     transition: background-color 0.15s ease;
+    box-sizing: border-box;
 }
 
 .cart-item-row:last-child {
@@ -215,4 +217,50 @@
 
 .cart-empty-btn:hover {
     background-color: #dfa158;
+}
+
+
+
+.cart-col-5 {
+    flex: 0 0 135px;
+    min-height: 40px;
+    color: #261d18;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+.cart-old-price-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cart-old-price {
+    color: #9a887a;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration-color: #b83a2d;
+}
+
+.cart-discount-badge {
+    background-color: #fae6e3;
+    color: #b83a2d;
+    border: 1px solid #ecc2bc;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    line-height: 1.2;
+}
+
+.cart-new-price {
+    color: #b83a2d;
+    font-weight: 700;
 }

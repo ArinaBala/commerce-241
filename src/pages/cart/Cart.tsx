@@ -4,41 +4,54 @@ import './ui/Cart.css';
 import AppContext from '../../features/context/model/lib/AppContext';
 import type ICart from '../../entities/cart/model/ICart';
 import { ButtonTypes, SiteButton } from '../../features/site_button/SiteButton';
+import type ICartItem from '../../entities/cart/model/ICartItem';
+import CartService from '../../entities/cart/lib/CartService';
+
 
 export default function Cart() {
     const { activeCart, setActiveCart, addToast } = useContext(AppContext);
 
-    const recalculateAndSave = (updatedItems: ICart['items']) => {
-        let cartPrice = 0;
-        for (const ci of updatedItems) {
-            cartPrice += ci.price * ci.quantity;
-        }
-        setActiveCart({
+    const decClick = (ci:ICartItem) => {
+        if(ci.quantity <= 1) return;
+        let newCart:ICart = {
             ...activeCart,
-            items: updatedItems,
-            price: cartPrice,
-        });
-    };
-
-    const changeQuantity = (itemId: string, delta: number) => {
-        const updated = activeCart.items
-            .map((ci) =>
-                ci.id === itemId
-                    ? { ...ci, quantity: ci.quantity + delta }
-                    : ci
+            items: activeCart.items.map(item =>
+                item.id == ci.id ? { ...item, quantity: item.quantity - 1 } : item
             )
-            .filter((ci) => ci.quantity > 0);
-        recalculateAndSave(updated);
+        };
+        CartService.calcPrices(newCart);
+        setActiveCart(newCart);
     };
 
-    const removeItem = (itemId: string) => {
-        const updated = activeCart.items.filter((ci) => ci.id !== itemId);
-        recalculateAndSave(updated);
-        addToast({ message: 'Товар видалено з кошика', interval: 1.5 });
+    const incClick = (ci:ICartItem) => {
+        let newCart:ICart = {
+            ...activeCart,
+            items: activeCart.items.map(item =>
+                item.id == ci.id ? { ...item, quantity: item.quantity + 1 } : item
+            )
+        };
+        CartService.calcPrices(newCart);
+        setActiveCart(newCart);
+    };
+
+    const delClick = (ci:ICartItem) => {
+        if(confirm("Ви точно хочете видали з кошику цю позицію?")) {
+            let newCart:ICart = {
+                ...activeCart,
+                items: activeCart.items.filter(item => item.id != ci.id)
+            };
+            CartService.calcPrices(newCart);
+            setActiveCart(newCart);
+        }
     };
 
     const checkoutClick = () => {
-        recalculateAndSave([]);
+        let newCart:ICart = {
+            ...activeCart,
+            items: []
+        };
+        CartService.calcPrices(newCart);
+        setActiveCart(newCart);
         addToast({ message: 'Замовлення успішно оформлено!', interval: 2 });
     };
 
@@ -90,12 +103,12 @@ export default function Cart() {
                                     {ci.productVersion.descriptionAddon}
                                 </p>
                             </div>
-                            <div className='cart-col-3'>{ci.price} грн</div>
+                            <div className='cart-col-3'>{ci.productVersion.price} грн</div>
                             <div className='cart-col-4'>
                                 <button
                                     type="button"
                                     className="cart-qty-btn"
-                                    onClick={() => changeQuantity(ci.id, -1)}
+                                    onClick={() => decClick(ci)}
                                 >
                                     −
                                 </button>
@@ -103,18 +116,31 @@ export default function Cart() {
                                 <button
                                     type="button"
                                     className="cart-qty-btn"
-                                    onClick={() => changeQuantity(ci.id, 1)}
+                                    onClick={() => incClick(ci)}
                                 >
                                     +
                                 </button>
                             </div>
-                            <div className='cart-col-5'>{ci.price * ci.quantity} грн</div>
+                            <div className='cart-col-5'>
+                                {ci.price < ci.productVersion.price * ci.quantity ? (
+                                    <>
+                                        <div className='cart-old-price-row'>
+                                            <s className='cart-old-price'>{ci.productVersion.price * ci.quantity} грн</s>
+                                           <span className='cart-discount-badge'>-10%</span>
+
+                                        </div>
+                                        <span className='cart-new-price'>{ci.price} грн</span>
+                                    </>
+                                ) : (
+                                    <span>{ci.price} грн</span>
+                                )}
+                            </div>
                             <div className='cart-col-6'>
                                 <button
                                     type="button"
                                     className="cart-remove-btn"
                                     title="Видалити товар"
-                                    onClick={() => removeItem(ci.id)}
+                                    onClick={() => delClick(ci)}
                                 >
                                     ✕
                                 </button>
