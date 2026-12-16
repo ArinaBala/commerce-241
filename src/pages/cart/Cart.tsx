@@ -60,6 +60,12 @@ export default function Cart() {
         0
     );
 
+    const deliveryLimit = 1000;
+   const deliveryPrice = 50 + totalItemsCount * 10;
+    const isFreeDelivery = activeCart.price > deliveryLimit;
+    const finalPrice = isFreeDelivery ? activeCart.price : activeCart.price + deliveryPrice;
+    
+
     return <>
         {activeCart.items.length == 0
         ? <div className='cart-empty-card'>
@@ -126,8 +132,7 @@ export default function Cart() {
                                     <>
                                         <div className='cart-old-price-row'>
                                             <s className='cart-old-price'>{ci.productVersion.price * ci.quantity} грн</s>
-                                           <span className='cart-discount-badge'>-10%</span>
-
+                                            <span className='cart-discount-badge'>-10%</span>
                                         </div>
                                         <span className='cart-new-price'>{ci.price} грн</span>
                                     </>
@@ -150,24 +155,46 @@ export default function Cart() {
                 </div>
 
                 <div className='cart-summary'>
-                    <div>
-                        <h2 style={{ marginBottom: '12px', fontSize: '20px' }}>Разом</h2>
-                        <p style={{ marginBottom: '6px', color: '#5c4b40' }}>
-                            Позицій у кошику: <strong>{activeCart.items.length}</strong>
-                        </p>
-                        <p style={{ marginBottom: '14px', color: '#5c4b40' }}>
-                            Всього одиниць: <strong>{totalItemsCount}</strong>
-                        </p>
-                        <p style={{ fontSize: '18px' }}>
-                            До сплати: <strong>{activeCart.price} грн</strong>
-                        </p>
-                    </div>
+                    <div className='cart-summary-title'>Разом</div>
 
-                    <SiteButton
-                        title="Оформити замовлення"
-                        buttonType={ButtonTypes.primary}
-                        action={checkoutClick}
-                    />
+                    <div className='cart-summary-body'>
+                        <div className='cart-summary-row'>
+                            <span>Позицій у кошику</span>
+                            <span>{activeCart.items.length}</span>
+                        </div>
+                        <div className='cart-summary-row'>
+                            <span>Всього одиниць</span>
+                            <span>{totalItemsCount}</span>
+                        </div>
+                        <div className='cart-summary-row'>
+                            <span>Товари</span>
+                            <span>{activeCart.price} грн</span>
+                        </div>
+                        <div className='cart-summary-row'>
+                            <span>Доставка</span>
+                            <span>
+                                {isFreeDelivery ? (
+                                    <>
+                                        <s className='cart-old-price'>{deliveryPrice} грн</s>{' '}
+                                        <span className='cart-free-delivery'>0 грн</span>
+                                    </>
+                                ) : (
+                                    `${deliveryPrice} грн`
+                                )}
+                            </span>
+                        </div>
+
+                        <div className='cart-summary-total'>
+                            <span>До сплати</span>
+                            <strong>{finalPrice} грн</strong>
+                        </div>
+
+                        <SiteButton
+                            title="Оформити замовлення"
+                            buttonType={ButtonTypes.primary}
+                            action={checkoutClick}
+                        />
+                    </div>
                 </div>
             </div>
           </>
