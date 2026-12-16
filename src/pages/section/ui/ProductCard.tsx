@@ -22,6 +22,10 @@ export default function ProductCard({product}: {product: IProduct}) {
         i => i.productVersion.id == activeVersion.id
     );
 
+    const toOptionsClick = () => {
+       navigate(`/products/${product.slug || product.id}`)
+    }
+
     const renderPrice = () => {
         if (selectedVersion) {
             return `${selectedVersion.price} грн`;
@@ -128,7 +132,7 @@ export default function ProductCard({product}: {product: IProduct}) {
             ? <SiteButton title="До кошику" action={toCartClick} className="product-card-button" buttonType={ButtonTypes.secondary} />
             : selectedVersion 
                 ? <SiteButton title="Придбати" action={toCartClick} className="product-card-button" />
-                : <SiteButton title="До опцій" className="product-card-button" buttonType={ButtonTypes.danger} />
+                : <SiteButton title="До опцій" action={toOptionsClick}className="product-card-button" buttonType={ButtonTypes.danger} />
         }
     </div>
 }

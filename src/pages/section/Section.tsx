@@ -13,9 +13,9 @@ export default function Section() {
     const [section, setSection] = useState<ISection>();
     const [isLoading, setLoading] = useState<boolean>(true);
     const [categories, setCategories] = useState<ICategory[]>([]);
-
     const scrollerRef = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
+     const navTimeoutRef = useRef<number | null>(null);
 
     const scrollSections = (direction: "left" | "right") => {
         if (!scrollerRef.current) return;
@@ -26,17 +26,27 @@ export default function Section() {
         });
     };
 
-    const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        e.preventDefault();
-        e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        setTimeout(() => {
-            navigate(`/section/${href}`);
-        }, 350);
-    };
+ 
 
-    useEffect(() => {
-        CategoryApi.getAll().then(setCategories);
-    }, []);
+const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+    if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
+    navTimeoutRef.current = window.setTimeout(() => {
+        navigate(`/section/${href}`);
+    }, 350);
+};
+
+
+useEffect(() => {
+    CategoryApi.getAll().then(setCategories);
+
+    return () => {
+        if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current);
+    };
+}, []);
+
 
     useEffect(() => {
         if(slug) {

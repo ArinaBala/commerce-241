@@ -1,23 +1,42 @@
 import { useEffect, useState } from "react";
 import type IUser from "../../entities/user/model/IUser";
-
 import Router from "./Router";
 import UserService from "../../entities/user/lib/UserService";
 import type IToast from "../../features/toast/model/IToast";
 import type ICart from "../../entities/cart/model/ICart";
-import CartSerice from "../../entities/cart/lib/CartService";
+import CartService from "../../entities/cart/lib/CartService";
 import AppContext from "../../features/context/model/lib/AppContext";
 
 export default function App() {
-  const [user, setUser] = useState<IUser|undefined>();
+  const [user, setUser] = useState<IUser | undefined>(() => {
+    try {
+      return UserService.loadLocal();
+    }
+    catch {
+      UserService.deleteLocal();
+      return undefined;
+    }
+  });
+
   const [isBusy, setBusy] = useState<boolean>(false);
-  const [cart, setCart] = useState<ICart>(CartSerice.emptyCart);
+
+  const [cart, setCart] = useState<ICart>(() => {
+    try {
+      return CartService.loadLocal() || CartService.emptyCart;
+    }
+    catch {
+      CartService.deleteLocal();
+      return CartService.emptyCart;
+    }
+  });
+
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
-  const addToast = (toast:IToast):void => {
-    if(!toast.id) {
+
+  const addToast = (toast: IToast): void => {
+    if (!toast.id) {
       toast.id = Math.random();
     }
-    if(toast.isUrgent) {
+    if (toast.isUrgent) {
       setToastQueue([toast, ...toastQueue]);
     }
     else {
@@ -25,18 +44,13 @@ export default function App() {
     }
   };
 
-
   useEffect(() => {
-    try {
-      setUser(UserService.loadLocal());
-    }
-    catch {
-      UserService.deleteLocal();
-    }
-  }, []);
+    CartService.saveLocal(cart);
+  }, [cart]);
 
-  return <AppContext.Provider value={{activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
-    <Router toastQueue={toastQueue}  setToastQueue={setToastQueue} />
-    
-  </AppContext.Provider>;
+  return (
+    <AppContext.Provider value={{ activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
+      <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
+    </AppContext.Provider>
+  );
 }
