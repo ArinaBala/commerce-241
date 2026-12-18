@@ -23,9 +23,9 @@ export default function Router(
           <Route path="auth"          element={<Auth    />} />
           <Route path="cart"          element={<Cart    />} />
           <Route path="contact"       element={<Contact />} />
-          <Route path="product/:slug"       element={<Product />} />
+          <Route path="product/:slug" element={<Product />} />
           <Route path="profile"       element={<Profile />} />
-          <Route path="section/:slug" element={<Section />} />
+          <Route path="section/:slug/:page?" element={<Section />} />
 
           <Route path="*" element={<NotFound />} />
         </Route>

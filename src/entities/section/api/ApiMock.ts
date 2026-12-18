@@ -1,8 +1,5 @@
 import type ISection from "../model/ISection";
 
-
-
-
 const sections: ISection[] = [
     {
         id: "s-2",
@@ -158,7 +155,7 @@ const sections: ISection[] = [
                     },
                     {
                         id: "kitchen-2-2",
-                        titleAddon: "Gold",
+                        titleAddon: "Rainbow",
                         color: "#c403f0",
                         price: 2759,
                         stock: 10,
@@ -166,7 +163,7 @@ const sections: ISection[] = [
                     },
                     {
                         id: "kitchen-2-3",
-                        titleAddon: "Graphite",
+                        titleAddon: "Black",
                         color: "#2b2b2b",
                         price: 2100,
                         stock: 10,
@@ -196,6 +193,144 @@ const sections: ISection[] = [
                 banner: "Best Seller",
                 versions: [{ id: "kitchen-4-1", imageUrl: "kitchen-4.webp", price: 599, stock: 10 }]
             },
+            {
+                id: "kitchen-5",
+                imageUrl: "kitchen-1.webp",
+                title: "Astercook Bamboo Cutting Boards for Kitchen",
+                description: "Reversible boards with wood storage stand, juice grooves and easy-grip handles for chopping and charcuterie.",
+                rating: 4.5,
+                ratingCnt: 3900,
+                salesCnt: 4000,
+                banner: "Best Seller",
+                versions: [{ id: "kitchen-1-1", imageUrl: "kitchen-1.webp", price: 1000, stock: 10 }]
+            },
+            {
+                id: "kitchen-6",
+                imageUrl: "kitchen-2.webp",
+                title: "Mixing Bowls with Airtight Lids Set, 26PCS Stainless Steel Khaki Bowls with Grater Attachments, Non-Slip Bottoms & Kitchen Gadgets Set, Size 7, 4, 2.5, 2.0, 1.5, 1QT, Great for Mixing & Serving",
+                description: "",
+                rating: 4.8,
+                ratingCnt: 5300,
+                salesCnt: 10345,
+                banner: "Overall Pick",
+                versions: [
+                    {
+                        id: "kitchen-2-1",
+                        titleAddon: "Silver",
+                        color: "#f7f6ea",
+                        price: 2100,
+                        stock: 10,
+                        imageUrl: "kitchen-2.webp",
+                    },
+                    {
+                        id: "kitchen-2-2",
+                        titleAddon: "Rainbow",
+                        color: "#c403f0",
+                        price: 2759,
+                        stock: 10,
+                        imageUrl: "kitchen-purp.jpg",
+                    },
+                    {
+                        id: "kitchen-2-3",
+                        titleAddon: "Black",
+                        color: "#2b2b2b",
+                        price: 2100,
+                        stock: 10,
+                        imageUrl: "kitchen-black.jpg",
+                    },
+                ]
+            },
+            {
+                id: "kitchen-7",
+                imageUrl: "kitchen-3.webp",
+                title: "Cisily Sponge Holder for Kitchen Sink, Sink Organizer with Brush Holder",
+                description: "Black Kitchen Countertop Organizers and Storage Essentials, Rustproof 304 Stainless Steel",
+                rating: 1.1,
+                ratingCnt: 15996,
+                salesCnt: 4000,
+                banner: "Best Seller",
+                versions: [{ id: "kitchen-3-1", imageUrl: "kitchen-3.webp", price: 850, stock: 10 }]
+            },
+            {
+                id: "kitchen-8",
+                imageUrl: "kitchen-4.webp",
+                title: "Over the Sink Colander - Strainers and Colanders - Sink Strainer Basket - Expandable Fine Mesh Strainer with Rubber Grip for Veggie, Fruits, Pasta, Home Kitchen Essentials (9.5W x 13.4-21.3L x 3.3H)",
+                description: "",
+                rating: 4.5,
+                ratingCnt: 1147,
+                salesCnt: 4000,
+                banner: "Best Seller",
+                versions: [{ id: "kitchen-4-1", imageUrl: "kitchen-4.webp", price: 599, stock: 10 }]
+            },
+            {
+                id: "kitchen-9",
+                imageUrl: "kitchen-1.webp",
+                title: "Astercook Bamboo Cutting Boards for Kitchen",
+                description: "Reversible boards with wood storage stand, juice grooves and easy-grip handles for chopping and charcuterie.",
+                rating: 4.5,
+                ratingCnt: 3900,
+                salesCnt: 4000,
+                banner: "Best Seller",
+                versions: [{ id: "kitchen-1-1", imageUrl: "kitchen-1.webp", price: 1000, stock: 10 }]
+            },
+            {
+                id: "kitchen-10",
+                imageUrl: "kitchen-2.webp",
+                title: "Mixing Bowls with Airtight Lids Set, 26PCS Stainless Steel Khaki Bowls with Grater Attachments, Non-Slip Bottoms & Kitchen Gadgets Set, Size 7, 4, 2.5, 2.0, 1.5, 1QT, Great for Mixing & Serving",
+                description: "",
+                rating: 4.8,
+                ratingCnt: 5300,
+                salesCnt: 10345,
+                banner: "Overall Pick",
+                versions: [
+                    {
+                        id: "kitchen-2-1",
+                        titleAddon: "Silver",
+                        color: "#f7f6ea",
+                        price: 2100,
+                        stock: 10,
+                        imageUrl: "kitchen-2.webp",
+                    },
+                    {
+                        id: "kitchen-2-2",
+                        titleAddon: "Rainbow",
+                        color: "#c403f0",
+                        price: 2759,
+                        stock: 10,
+                        imageUrl: "kitchen-purp.jpg",
+                    },
+                    {
+                        id: "kitchen-2-3",
+                        titleAddon: "Black",
+                        color: "#2b2b2b",
+                        price: 2100,
+                        stock: 10,
+                        imageUrl: "kitchen-black.jpg",
+                    },
+                ]
+            },
+            {
+                id: "kitchen-11",
+                imageUrl: "kitchen-3.webp",
+                title: "Cisily Sponge Holder for Kitchen Sink, Sink Organizer with Brush Holder",
+                description: "Black Kitchen Countertop Organizers and Storage Essentials, Rustproof 304 Stainless Steel",
+                rating: 1.1,
+                ratingCnt: 15996,
+                salesCnt: 4000,
+                banner: "Best Seller",
+                versions: [{ id: "kitchen-3-1", imageUrl: "kitchen-3.webp", price: 850, stock: 10 }]
+            },
+            {
+                id: "kitchen-12",
+                imageUrl: "kitchen-4.webp",
+                title: "Over the Sink Colander - Strainers and Colanders - Sink Strainer Basket - Expandable Fine Mesh Strainer with Rubber Grip for Veggie, Fruits, Pasta, Home Kitchen Essentials (9.5W x 13.4-21.3L x 3.3H)",
+                description: "",
+                rating: 4.5,
+                ratingCnt: 1147,
+                salesCnt: 4000,
+                banner: "Best Seller",
+                versions: [{ id: "kitchen-4-1", imageUrl: "kitchen-4.webp", price: 599, stock: 10 }]
+            }
         ]
     }
 ];

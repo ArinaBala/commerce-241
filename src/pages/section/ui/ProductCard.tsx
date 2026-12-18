@@ -2,14 +2,12 @@ import { useContext, useState } from "react";
 import type IProduct from "../../../entities/section/model/IProduct";
 import type IProductVersion from "../../../entities/section/model/IProductVersion";
 import './ProductCard.css';
-import { useNavigate } from "react-router-dom";
-import type ICart from "../../../entities/cart/model/ICart";
+import { Link, useNavigate } from "react-router-dom";
 import AppContext from "../../../features/context/model/lib/AppContext";
 import { ButtonTypes, SiteButton } from "../../../features/site_button/SiteButton";
-import CartService from "../../../entities/cart/lib/CartService";
 
-export default function ProductCard({product}: {product: IProduct}) {
-    const {activeCart, setActiveCart, addToast} = useContext(AppContext);
+export default function ProductCard({ product }: { product: IProduct }) {
+    const { cartService, addToast } = useContext(AppContext);
     const navigate = useNavigate();
 
     const [selectedVersion, setSelectedVersion] = useState<IProductVersion | undefined>(
@@ -18,13 +16,11 @@ export default function ProductCard({product}: {product: IProduct}) {
 
     const activeVersion = selectedVersion ?? product.versions[0];
 
-    const isInCart: boolean = !!activeCart.items.find(
-        i => i.productVersion.id == activeVersion.id
-    );
+    const isInCart: boolean = cartService.isInCart(activeVersion);
 
     const toOptionsClick = () => {
-       navigate(`/products/${product.slug || product.id}`)
-    }
+        navigate(`/product/${product.slug || product.id}`);
+    };
 
     const renderPrice = () => {
         if (selectedVersion) {
@@ -46,23 +42,10 @@ export default function ProductCard({product}: {product: IProduct}) {
             navigate('/cart');
         }
         else {
-            const newCart: ICart = {
-                ...activeCart, 
-                items: [
-                    ...activeCart.items, 
-                    {
-                        id: Math.random().toString(), 
-                        productVersion: {
-                            ...activeVersion,
-                            product
-                        },
-                        quantity: 1,
-                        price: activeVersion.price,
-                    }
-                ],
-            };
-          CartService.calcPrices(newCart);
-            setActiveCart(newCart);
+            cartService.addProductVersion({
+                ...activeVersion,
+                product
+            });
             addToast({
                 message: `Товар "${product.title}" додано до кошика`,
                 interval: 1.2,
@@ -76,9 +59,9 @@ export default function ProductCard({product}: {product: IProduct}) {
         <div className="product-card-banner">
             {product.banner && <span>{product.banner}</span>}
         </div>
-        <div className="product-card-img">
+        <Link to={`/product/${product.slug || product.id}`} className="product-card-img">
             <img src={`/mock/${currentImage}`} alt={product.title} />
-        </div>
+        </Link>
         <div className="product-card-versions">
             <b><strong>{renderPrice()}</strong></b>
 
@@ -86,10 +69,10 @@ export default function ProductCard({product}: {product: IProduct}) {
                 !product.versions[0].color
                     ? <i>({product.versions.length} options)</i>
                     : <div className="product-card-colors">
-                        {product.versions.map(v => <div 
-                            key={v.id} 
-                            className={"color-version" + (selectedVersion?.id === v.id ? " active" : "")} 
-                            style={{backgroundColor: v.color || 'transparent'}}
+                        {product.versions.map(v => <div
+                            key={v.id}
+                            className={"color-version" + (selectedVersion?.id === v.id ? " active" : "")}
+                            style={{ backgroundColor: v.color || 'transparent' }}
                             title={v.titleAddon ? `${v.titleAddon} — ${v.price} грн` : `${v.price} грн`}
                             onClick={() => setSelectedVersion(v)}
                         ></div>)}
@@ -128,11 +111,11 @@ export default function ProductCard({product}: {product: IProduct}) {
             </span>
         </div>
 
-        {isInCart 
+        {isInCart
             ? <SiteButton title="До кошику" action={toCartClick} className="product-card-button" buttonType={ButtonTypes.secondary} />
-            : selectedVersion 
+            : selectedVersion
                 ? <SiteButton title="Придбати" action={toCartClick} className="product-card-button" />
-                : <SiteButton title="До опцій" action={toOptionsClick}className="product-card-button" buttonType={ButtonTypes.danger} />
+                : <SiteButton title="До опцій" action={toOptionsClick} className="product-card-button" buttonType={ButtonTypes.danger} />
         }
-    </div>
+    </div>;
 }

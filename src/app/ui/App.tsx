@@ -48,8 +48,10 @@ export default function App() {
     CartService.saveLocal(cart);
   }, [cart]);
 
+  const cartService = new CartService(cart, setCart);
+
   return (
-    <AppContext.Provider value={{ activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
+    <AppContext.Provider value={{ cartService, activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
       <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
     </AppContext.Provider>
   );
