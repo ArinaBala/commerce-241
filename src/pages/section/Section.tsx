@@ -49,7 +49,10 @@ export default function Section() {
             setLoading(true);
             SectionApi
                 .getBySlug(slug, Number(page || 1))
-                .then(setSection)
+                .then((s) => {
+                    console.log("Finish loading", s);
+                    setSection(s);
+                })
                 .catch(_ => {
                     setSection(undefined);
                 })
@@ -109,11 +112,63 @@ export default function Section() {
                                 {section.products.map(p => <ProductCard key={p.id} product={p} />)}
                             </div>
 
-                            {section.pagination && <div className="products-paginator">
-                                {Array.from({ length: section.pagination.totalPages }, (_, i) =>
-                                    <Link key={i} to={`/section/${slug}/${i + 1}`}>{i + 1}</Link>
-                                )}
-                            </div>}
+                            {section.pagination && section.pagination.totalPages > 1 && (() => {
+                                const current = section.pagination.page;
+                                const total = section.pagination.totalPages;
+                                const items: (number | "...")[] = [];
+
+                                for (let p = 1; p <= total; p++) {
+                                    const isFirst = p === 1;
+                                    const isLast = p === total;
+                                    const isNearCurrent = Math.abs(p - current) <= 1;
+                                    const isEdgeFill = (current === 1 && p === 3) || (current === total && p === total - 2);
+
+                                    if (isFirst || isLast || isNearCurrent || isEdgeFill) {
+                                        if (items.length > 0) {
+                                            const prev = items[items.length - 1];
+                                            if (typeof prev === "number" && p - prev > 1) {
+                                                items.push("...");
+                                            }
+                                        }
+                                        items.push(p);
+                                    }
+                                }
+
+                                return (
+                                    <div className="products-paginator">
+                                        {current === 1
+                                            ? <span className="material-symbols-outlined paginator-prev-link paginator-prev-disabled">arrow_back_ios</span>
+                                            : <Link
+                                                to={current - 1 === 1 ? `/section/${section.slug}` : `/section/${section.slug}/${current - 1}`}
+                                                className="paginator-prev-link"
+                                            >
+                                                <span className="material-symbols-outlined">arrow_back_ios</span>
+                                            </Link>
+                                        }
+
+                                        {items.map((item, idx) =>
+                                            item === "..."
+                                                ? <span key={`ellipsis-${idx}`} className="paginator-ellipsis">...</span>
+                                                : item === current
+                                                    ? <span key={item} className="paginator-page-link paginator-link-active">{item}</span>
+                                                    : <Link
+                                                        key={item}
+                                                        className="paginator-page-link"
+                                                        to={item === 1 ? `/section/${section.slug}` : `/section/${section.slug}/${item}`}
+                                                    >
+                                                        {item}
+                                                    </Link>
+                                        )}
+
+                                        {current >= total
+                                            ? <span className="material-symbols-outlined paginator-next-link paginator-prev-disabled">arrow_forward_ios</span>
+                                            : <Link to={`/section/${section.slug}/${current + 1}`} className="paginator-next-link">
+                                                <span className="material-symbols-outlined">arrow_forward_ios</span>
+                                            </Link>
+                                        }
+                                    </div>
+                                );
+                            })()}
                         </div>
                     </div>
                 </div>}
