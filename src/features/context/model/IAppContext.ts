@@ -1,6 +1,7 @@
 import type CartSerice from "../../../entities/cart/lib/CartService";
 import type ICart from "../../../entities/cart/model/ICart";
 import type IUser from "../../../entities/user/model/IUser";
+import type IModal from "../../modal/model/IModal";
 import type IToast from "../../toast/model/IToast";
 
 /*
@@ -20,4 +21,5 @@ export default interface IAppContext {
     activeCart: ICart,
     setActiveCart(_:ICart):void,
     cartService: CartSerice,
+    showModal(_:IModal):void,
 }

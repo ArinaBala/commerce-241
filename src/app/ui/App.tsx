@@ -6,6 +6,8 @@ import type IToast from "../../features/toast/model/IToast";
 import type ICart from "../../entities/cart/model/ICart";
 import CartService from "../../entities/cart/lib/CartService";
 import AppContext from "../../features/context/model/lib/AppContext";
+import Modal from "./Modal";
+import type IModal from "../../features/modal/model/IModal";
 
 export default function App() {
   const [user, setUser] = useState<IUser | undefined>(() => {
@@ -32,6 +34,7 @@ export default function App() {
 
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
 
+
   const addToast = (toast: IToast): void => {
     if (!toast.id) {
       toast.id = Math.random();
@@ -48,11 +51,15 @@ export default function App() {
     CartService.saveLocal(cart);
   }, [cart]);
 
+    const [modal, setModal] = useState<IModal>();
   const cartService = new CartService(cart, setCart);
 
+  
+
   return (
-    <AppContext.Provider value={{ cartService, activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
+    <AppContext.Provider value={{ showModal:setModal, cartService, activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
       <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
+      {modal && <Modal modal={modal} setModal={setModal} />}
     </AppContext.Provider>
   );
 }
