@@ -4,6 +4,8 @@ import type IAppContext from "../IAppContext";
 
 
 const AppContext = createContext<IAppContext>({
+    theme: null!,
+    setTheme(_) {throw "setTheme Not Implemented";},
     user: undefined,
     setUser(_) {throw "setUser Not Implemented";},
     isBusy: false,

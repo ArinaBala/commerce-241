@@ -3,16 +3,16 @@ import "./ui/Layout.css";
 import AppContext from "../../features/context/model/lib/AppContext";
 import { useContext, useEffect, useState } from "react";
 import type IToast from "../../features/toast/model/IToast";
+import themeLight from "../../app/ui/ThemeLight";
+import themeDark from "../../app/ui/ThemeDark";
 
 export default function Layout(
-  {toastQueue, setToastQueue}: 
-  {toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>>}
+  { toastQueue, setToastQueue }:
+  { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }
 ) {
-
-  const {isBusy, user, activeCart} = useContext(AppContext);
+  const { isBusy, user, activeCart, theme, setTheme } = useContext(AppContext);
   const [shownToast, setShownToast] = useState<IToast | undefined>();
 
-  
   useEffect(() => {
     if (toastQueue.length > 0) {
       if (!shownToast) {
@@ -29,7 +29,6 @@ export default function Layout(
     }
   }, [toastQueue]);
 
-
   const onToastClick = () => {
     if (!shownToast) return;
     if (shownToast.onClick) {
@@ -39,13 +38,29 @@ export default function Layout(
     setShownToast(undefined);
   };
 
-  return <>
+  const themeSelectorClick = () => {
+    setTheme(
+      theme?.colorScheme.surface == themeLight.colorScheme.surface
+        ? themeDark
+        : themeLight
+    );
+  };
+
+  return (
+    <>
       <header className="amazon-header">
         <div className="header-top">
-          <Link to="/" className="logo">
-            <span className="logo-text">Amazon</span>
-            <span className="logo-smile"></span>
-          </Link>
+          <span>
+            <Link to="/" className="logo">
+              <span className="logo-text">Amazon</span>
+              <span className="logo-smile"></span>
+            </Link>
+            <span
+              onClick={themeSelectorClick}
+              style={{ backgroundColor: theme?.colorScheme.surface }}
+              className="theme-selector"
+            ></span>
+          </span>
 
           <div className="search">
             <select className="search-select" aria-label="Category">
@@ -117,26 +132,40 @@ export default function Layout(
           </nav>
         </div>
 
-        <div className="header-subnav">
-          <Link to="/" className="subnav-link subnav-all">All</Link>
-          <Link to="/" className="subnav-link">Home</Link>
-          <Link to="/about" className="subnav-link">About</Link>
-          <Link to="/contact" className="subnav-link">Contact</Link>
-          <Link to="/auth" className="subnav-link">Auth</Link>
-        </div>
+      <div
+  className="header-subnav"
+  style={{
+    backgroundColor: theme?.colorScheme.surfaceDim,
+    borderBottomColor: theme?.colorScheme.surfaceContainerHigh,
+  }}
+>
+  <Link to="/" className="subnav-link subnav-all" style={{ color: theme?.colorScheme.onSurface }}>All</Link>
+  <Link to="/" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Home</Link>
+  <Link to="/about" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>About</Link>
+  <Link to="/contact" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Contact</Link>
+  <Link to="/auth" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Auth</Link>
+</div>
+
       </header>
 
-      <main>
-        <Outlet />
-      </main>
+      <main style={{ backgroundColor: theme?.colorScheme.surface, color: theme?.colorScheme.onSurface }}>
+  <Outlet />
+</main>
+
 
       <footer>
         <div
-          className="footer-top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        >
-          Back to top
-        </div>
+  className="footer-top"
+  style={{
+    backgroundColor: theme?.colorScheme.surfaceDim,
+    color: theme?.colorScheme.onSurface,
+    borderTopColor: theme?.colorScheme.surfaceContainerHigh,
+  }}
+  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+>
+  Back to top
+</div>
+
 
         <div className="footer-bottom">
           <div className="footer-links">
@@ -152,24 +181,29 @@ export default function Layout(
           </div>
 
           <div className="footer-copy">
-            Розробка комерційних додатків, 
+            Розробка комерційних додатків,
             &copy; ITSTEP, KNP-241, 2026
             --{toastQueue.length}--
           </div>
         </div>
       </footer>
 
-      {isBusy && <div className="busy-wrapper">
-        <div className="busy-content">Loading...</div>
-      </div>}
-
-       {shownToast && <div className="toaster-container">
-        <div 
-          onClick={onToastClick}
-          className={"toast-view toast-view-" + (shownToast.isUrgent ? "urgent" : "normal")}
-        >
-          {shownToast.message}
+      {isBusy && (
+        <div className="busy-wrapper">
+          <div className="busy-content">Loading...</div>
         </div>
-    </div>}
+      )}
+
+      {shownToast && (
+        <div className="toaster-container">
+          <div
+            onClick={onToastClick}
+            className={"toast-view toast-view-" + (shownToast.isUrgent ? "urgent" : "normal")}
+          >
+            {shownToast.message}
+          </div>
+        </div>
+      )}
     </>
+  );
 }

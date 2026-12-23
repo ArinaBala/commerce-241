@@ -2,6 +2,7 @@ import type CartSerice from "../../../entities/cart/lib/CartService";
 import type ICart from "../../../entities/cart/model/ICart";
 import type IUser from "../../../entities/user/model/IUser";
 import type IModal from "../../modal/model/IModal";
+import type ITheme from "../../theme/model/ITheme";
 import type IToast from "../../toast/model/IToast";
 
 /*
@@ -13,6 +14,8 @@ import type IToast from "../../toast/model/IToast";
 описується інтерфейс
 */
 export default interface IAppContext {
+    theme?: ITheme,
+    setTheme: React.Dispatch<React.SetStateAction<ITheme>>,
     user?: IUser,
     setUser(_:IUser|undefined):void,
     isBusy: boolean,

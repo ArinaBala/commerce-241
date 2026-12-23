@@ -1,54 +1,25 @@
 .site-button {
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: 6px;
-    color: #fdfaf5;
     font-weight: 600;
     font-size: 13px;
     padding: 0.45em 1em;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
-.site-button-primary {
-    background-color: #e8b374;
-    border: 1px solid #d49b57;
-    color: #261d18;
-    cursor: pointer;
-}
-.site-button-primary:hover {
-    background-color: #dfa158;
-}
-.site-button-primary:active {
-    background-color: #d18e42;
+.site-button:hover:not(.site-button-disabled) {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-color);
 }
 
-.site-button-secondary {
-    background-color: #6c7d5e;
-    border: 1px solid #58684c;
-    color: #fdfaf5;
-    cursor: pointer;
-}
-.site-button-secondary:hover {
-    background-color: #5e6f51;
-}
-.site-button-secondary:active {
-    background-color: #4f5e43;
-}
-
-.site-button-danger {
-    background-color: #4d372d;
-    border: 1px solid #3b2a22;
-    color: #fdfaf5;
-    cursor: pointer;
-}
-.site-button-danger:hover {
-    background-color: #5e4438;
-}
-.site-button-danger:active {
-    background-color: #3b2a22;
+.site-button:active:not(.site-button-disabled) {
+    opacity: 0.85;
 }
 
 .site-button-disabled {
-    background-color: #dcd4c8;
-    border: 1px solid #c7bdb0;
-    color: #7a6f64;
+    opacity: 0.6;
     cursor: default;
 }

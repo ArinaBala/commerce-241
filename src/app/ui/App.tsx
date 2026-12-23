@@ -8,6 +8,8 @@ import CartService from "../../entities/cart/lib/CartService";
 import AppContext from "../../features/context/model/lib/AppContext";
 import Modal from "./Modal";
 import type IModal from "../../features/modal/model/IModal";
+import themeLight from "./ThemeLight";
+import type ITheme from "../../features/theme/model/ITheme";
 
 export default function App() {
   const [user, setUser] = useState<IUser | undefined>(() => {
@@ -52,12 +54,13 @@ export default function App() {
   }, [cart]);
 
     const [modal, setModal] = useState<IModal>();
-  const cartService = new CartService(cart, setCart);
+    const cartService = new CartService(cart, setCart);
+    const [theme, setTheme] = useState<ITheme>(themeLight);
 
   
 
   return (
-    <AppContext.Provider value={{ showModal:setModal, cartService, activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
+    <AppContext.Provider value={{theme, setTheme, showModal:setModal, cartService, activeCart: cart, setActiveCart: setCart, addToast, isBusy, setBusy, user, setUser }}>
       <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
       {modal && <Modal modal={modal} setModal={setModal} />}
     </AppContext.Provider>
