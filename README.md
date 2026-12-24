@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Commerce-241 — Інтернет-крамниця (React + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Навчальний проєкт інтернет-крамниці, розроблений у межах курсу **«Розробка комерційних додатків»** (IT STEP University, група **КНП-241**, 2026).
 
-Currently, two official plugins are available:
+## Основний функціонал
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Головна сторінка (`Home`):**
+  * Інтерактивна промо-карусель банерів у стилі Amazon із підтримкою зображень (`.avif`) та фонових відео (`.mp4`), кнопками прокручування та плавним центруванням картки перед переходом до розділу.
+  * Каталог категорій товарів із швидким переходом до підрозділів.
+* **Теми та типографіка (`AppContext`):**
+  * Перемикання між світлою (`ThemeLight`) та темною (`ThemeDark`) кольоровими схемами.
+  * Динамічне перемикання шрифтів у реальному часі (**Onest / Inter** ↔ **Nunito Sans**) по всьому застосунку.
+* **Сторінка розділу (`Section`):**
+  * Горизонтальна навігація між категоріями зі скролом та відкладеним переходом.
+  * Пагінація товарів та вибір варіантів комплектації на картці товару (`ProductCard`).
+* **Кошик та профіль (`Cart`, `Profile`, `Auth`):**
+  * Додавання товарів, розрахунок знижок при замовленні від 3 одиниць та безкоштовна доставка при замовленні понад 1000 грн.
+  * Збереження стану кошика й сесії користувача в `localStorage`, система сповіщень (`Toast`) та модальних вікон.
 
-## React Compiler
+## Технології
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **React 19** + **TypeScript** + **Vite**
+* **React Router** — клієнтська маршрутизація
+* **React Context API** — управління темою, шрифтами, кошиком, авторизацією та сповіщеннями
+* **Google Fonts & Material Symbols**
 
-## Expanding the Oxlint configuration
+## Як запустити локально
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+```bash
+# 1. Встановити залежності
+npm install
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+# 2. Запустити dev-сервер
+npm run dev
