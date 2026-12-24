@@ -5,6 +5,8 @@ import { useContext, useEffect, useState } from "react";
 import type IToast from "../../features/toast/model/IToast";
 import themeLight from "../../app/ui/ThemeLight";
 import themeDark from "../../app/ui/ThemeDark";
+import typographyOnest from "../../app/ui/TypographyOnest";
+import typographyNunito from "../../app/ui/TypographyNunito";
 
 export default function Layout(
   { toastQueue, setToastQueue }:
@@ -39,11 +41,29 @@ export default function Layout(
   };
 
   const themeSelectorClick = () => {
-    setTheme(
-      theme?.colorScheme.surface == themeLight.colorScheme.surface
+    if (!theme) return;
+    const nextTheme =
+      theme.colorScheme.surface == themeLight.colorScheme.surface
         ? themeDark
-        : themeLight
-    );
+        : themeLight;
+
+    setTheme({
+      ...nextTheme,
+      typography: theme.typography,
+    });
+  };
+
+  const fontSelectorClick = () => {
+    if (!theme) return;
+    const nextTypography =
+      theme.typography.bodyMedium.fontFamily == typographyOnest.bodyMedium.fontFamily
+        ? typographyNunito
+        : typographyOnest;
+
+    setTheme({
+      ...theme,
+      typography: nextTypography,
+    });
   };
 
   return (
@@ -59,7 +79,25 @@ export default function Layout(
               onClick={themeSelectorClick}
               style={{ backgroundColor: theme?.colorScheme.surface }}
               className="theme-selector"
+              title="Змінити тему"
             ></span>
+            <span
+              onClick={fontSelectorClick}
+              style={{
+                backgroundColor: theme?.colorScheme.surfaceContainerHigh,
+                color: theme?.colorScheme.onSurface,
+                fontFamily: theme?.typography.bodyMedium.fontFamily,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "12px",
+                fontWeight: 700,
+              }}
+              className="theme-selector"
+              title="Змінити шрифт"
+            >
+              Aa
+            </span>
           </span>
 
           <div className="search">
@@ -132,40 +170,43 @@ export default function Layout(
           </nav>
         </div>
 
-      <div
-  className="header-subnav"
-  style={{
-    backgroundColor: theme?.colorScheme.surfaceDim,
-    borderBottomColor: theme?.colorScheme.surfaceContainerHigh,
-  }}
->
-  <Link to="/" className="subnav-link subnav-all" style={{ color: theme?.colorScheme.onSurface }}>All</Link>
-  <Link to="/" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Home</Link>
-  <Link to="/about" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>About</Link>
-  <Link to="/contact" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Contact</Link>
-  <Link to="/auth" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Auth</Link>
-</div>
-
+        <div
+          className="header-subnav"
+          style={{
+            backgroundColor: theme?.colorScheme.surfaceDim,
+            borderBottomColor: theme?.colorScheme.surfaceContainerHigh,
+          }}
+        >
+          <Link to="/" className="subnav-link subnav-all" style={{ color: theme?.colorScheme.onSurface }}>All</Link>
+          <Link to="/" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Home</Link>
+          <Link to="/about" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>About</Link>
+          <Link to="/contact" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Contact</Link>
+          <Link to="/auth" className="subnav-link" style={{ color: theme?.colorScheme.onSurface }}>Auth</Link>
+        </div>
       </header>
 
-      <main style={{ backgroundColor: theme?.colorScheme.surface, color: theme?.colorScheme.onSurface }}>
-  <Outlet />
-</main>
-
+      <main
+        style={{
+          ...theme?.typography.bodyMedium,
+          backgroundColor: theme?.colorScheme.surface,
+          color: theme?.colorScheme.onSurface,
+        }}
+      >
+        <Outlet />
+      </main>
 
       <footer>
         <div
-  className="footer-top"
-  style={{
-    backgroundColor: theme?.colorScheme.surfaceDim,
-    color: theme?.colorScheme.onSurface,
-    borderTopColor: theme?.colorScheme.surfaceContainerHigh,
-  }}
-  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
->
-  Back to top
-</div>
-
+          className="footer-top"
+          style={{
+            backgroundColor: theme?.colorScheme.surfaceDim,
+            color: theme?.colorScheme.onSurface,
+            borderTopColor: theme?.colorScheme.surfaceContainerHigh,
+          }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          Back to top
+        </div>
 
         <div className="footer-bottom">
           <div className="footer-links">

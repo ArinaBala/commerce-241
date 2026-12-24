@@ -5,10 +5,18 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: #f7f6f3;
   color: #231f1d;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+h1, h2, h3, .logo-text {
+  font-family: 'Onest', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
 
 #root {
   min-height: 100vh;

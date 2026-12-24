@@ -1,4 +1,5 @@
 import type ITheme from "../../features/theme/model/ITheme";
+import typographyOnest from "./TypographyOnest";
 
 const themeLight: ITheme = {
     colorScheme: {
@@ -29,7 +30,8 @@ const themeLight: ITheme = {
         onErrorContainer: "#410006",
     },
 
-    typography: {},
+   typography: typographyOnest,
 };
 
 export default themeLight;
+

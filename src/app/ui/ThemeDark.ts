@@ -1,4 +1,5 @@
 import type ITheme from "../../features/theme/model/ITheme";
+import typographyOnest from "./TypographyOnest";
 
 const themeDark: ITheme = {
     colorScheme: {
@@ -29,7 +30,8 @@ const themeDark: ITheme = {
         onErrorContainer: "#FFDAD9",
     },
 
-    typography: {},
+    typography: typographyOnest,
+
 };
 
 export default themeDark;

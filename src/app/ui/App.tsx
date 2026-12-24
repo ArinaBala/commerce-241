@@ -49,6 +49,8 @@ export default function App() {
     }
   };
 
+  
+
   useEffect(() => {
     CartService.saveLocal(cart);
   }, [cart]);
